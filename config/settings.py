@@ -468,3 +468,9 @@ EMAIL_CONFIGURED = bool(
 ANALYTICS_ENABLED = flag(
     os.environ.get("ANALYTICS_ENABLED", "1")
 )
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.db.DatabaseCache",
+        "LOCATION": "django_cache",
+    }
+}
