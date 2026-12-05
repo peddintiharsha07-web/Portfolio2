@@ -37,7 +37,7 @@ def staff_required(view):
     """Only active staff users get in. Everyone else is sent to the dashboard login."""
     @wraps(view)
     @never_cache
-    def wrapper(request, *a, **kw):
+    def wrapper(request,*a,**kw):
         u = request.user
         if not (u.is_authenticated and u.is_active and u.is_staff):
             return redirect(f"{reverse('dashboard:login')}?next={quote(request.get_full_path())}")
@@ -53,7 +53,7 @@ def render_page(request, template, ctx, active):
         "unread_count": ContactMessage.objects.filter(is_read=False).count(),
         "email_configured": settings.EMAIL_CONFIGURED,
     })
-    return render(request, template, ctx)
+    return render(request, template,ctx)
 
 
 def paginate(request, qs, size=PAGE_SIZE):
@@ -136,6 +136,13 @@ def home(request):
 def api_stats(request):
     rng = stats.parse_range(type("R", (), {"GET": {"range": "30"}})())
     return JsonResponse({"stats": _live_numbers(), "series": stats.visitors_series(rng)})
+
+
+
+
+
+
+
 
 
 # ------------------------------------------------------------------ generic CRUD
