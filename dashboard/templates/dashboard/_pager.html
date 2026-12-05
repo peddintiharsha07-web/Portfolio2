@@ -1,5 +1,9 @@
 {% load dash_tags %}
+<<<<<<< HEAD
 {% if page.paginator.num_pages > 1 %}
+=======
+{% if page.paginator.num_pages>1 %}
+>>>>>>> 7cc3f548e500b0e1ad4356e84f481be16f2a890a
 <nav class="pager" aria-label="Pagination">
   {% if page.has_previous %}<a href="?{% qs_without 'page' %}page={{ page.previous_page_number }}"><i class="bi bi-chevron-left"></i></a>{% endif %}
   <span>Page {{ page.number }} of {{ page.paginator.num_pages }} · {{ page.paginator.count }} total</span>

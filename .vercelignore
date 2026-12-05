@@ -5,8 +5,13 @@ __pycache__
 *.py[cod]
 .env
 .env.*
+<<<<<<< HEAD
 !.env.example
 media
 staticfiles
 db.sqlite3
 *.zip
+=======
+media
+db.sqlite3
+>>>>>>> 7cc3f548e500b0e1ad4356e84f481be16f2a890a

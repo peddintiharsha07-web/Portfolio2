@@ -103,6 +103,9 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent);flex:none
 @media(max-width:600px){.grid-3{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.stat{padding:12px;gap:10px}.stat>i{width:38px;height:38px;font-size:1.1rem}.stat b{font-size:1.25rem}.chart{height:240px}.toolbar select,.range-custom .input{width:100%}.range-custom{width:100%}.grid-fields{grid-template-columns:1fr}.card{padding:16px}.topbar h1{font-size:1.05rem}.btn{padding:9px 13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .content>*{animation:rise .35s ease both}@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+<<<<<<< HEAD
 
 /* page-change progress bar (instant sidebar navigation) */
 #nprog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:9999;opacity:0;pointer-events:none;transition:width .4s ease,opacity .25s ease}
+=======
+>>>>>>> 7cc3f548e500b0e1ad4356e84f481be16f2a890a

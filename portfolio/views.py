@@ -10,7 +10,10 @@ from django.views.decorators.http import require_POST
 
 from analytics.utils import client_ip, hash_value
 
+<<<<<<< HEAD
 from .context_processors import get_site
+=======
+>>>>>>> 7cc3f548e500b0e1ad4356e84f481be16f2a890a
 from .models import Certificate, ContactMessage, Project, Service, SiteSettings, Skill
 
 FORM_SIGNER = signing.TimestampSigner(salt="contact-form")
@@ -39,11 +42,17 @@ def _project_filters(projects):
 
 
 def home(request):
+<<<<<<< HEAD
     site = get_site(request)
     words = [t.text for t in site.typing_texts.all()] or [site.role]
     # The long case-study texts are only needed on the detail page: do not pull them for every card.
     projects = list(Project.objects.defer("problem_statement", "solution", "responsibilities",
                                           "development_process", "challenges_solutions", "outcome"))
+=======
+    site = SiteSettings.objects.get(pk=1) if SiteSettings.objects.exists() else SiteSettings.objects.create(pk=1)
+    words = [t.text for t in site.typing_texts.all()] or [site.role]
+    projects = list(Project.objects.all())
+>>>>>>> 7cc3f548e500b0e1ad4356e84f481be16f2a890a
     project_categories, project_techs = _project_filters(projects)
     return render(request, "portfolio/home.html", {
         "skills": Skill.objects.all(),

@@ -203,7 +203,11 @@ class Project(models.Model):
     # User flow: optional full diagram image (the numbered boxes below it are optional too)
     flow_image = models.ImageField("User flow diagram image", upload_to="projects/flow/", blank=True,
                                    validators=[validate_image_size],
+<<<<<<< HEAD
                                    help_text="Optional. Upload a complete user-flow diagram (PNG/JPG/WebP, max 4 MB).")
+=======
+                                   help_text="Optional. Upload a complete user-flow diagram (PNG/JPG/WebP, max 5 MB).")
+>>>>>>> 7cc3f548e500b0e1ad4356e84f481be16f2a890a
 
     class Meta:
         ordering = ["order"]
@@ -295,7 +299,11 @@ class ProjectFlowStep(models.Model):
     step_type = models.CharField(max_length=10, choices=TYPES, default="process")
     arrow_label = models.CharField(max_length=20, blank=True, help_text="Text on the arrow coming INTO this step, e.g. Yes / No")
     image = models.ImageField("Screen image", upload_to="projects/flow/", blank=True, validators=[validate_image_size],
+<<<<<<< HEAD
                               help_text="Optional screenshot / wireframe shown inside this step (max 4 MB).")
+=======
+                              help_text="Optional screenshot / wireframe shown inside this step (max 5 MB).")
+>>>>>>> 7cc3f548e500b0e1ad4356e84f481be16f2a890a
     order = models.PositiveIntegerField(default=0)
 
     class Meta:

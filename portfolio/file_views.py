@@ -2,6 +2,7 @@ from django.core.files.base import ContentFile
 from django.http import FileResponse
 from django.shortcuts import get_object_or_404
 from django.utils.http import content_disposition_header
+<<<<<<< HEAD
 from django.views.decorators.http import require_safe
 
 from .models import StoredAsset
@@ -24,4 +25,20 @@ def serve_database_file(request, name):
     response["Cache-Control"] = f"public, max-age={ONE_YEAR}, s-maxage={ONE_YEAR}, immutable"
     # Images show inline; PDFs open in the browser or download via the link's download attribute.
     response["Content-Disposition"] = content_disposition_header(False, filename)
+=======
+
+from .models import StoredAsset
+
+
+def serve_database_file(request, name):
+    asset = get_object_or_404(StoredAsset, name=name)
+    response = FileResponse(
+        ContentFile(bytes(asset.data), name=name.rsplit("/", 1)[-1]),
+        content_type=asset.content_type,
+    )
+    response["Content-Length"] = str(asset.size)
+    response["X-Content-Type-Options"] = "nosniff"
+    # Display images inline; PDFs may open in the browser or download via the link's download attribute.
+    response["Content-Disposition"] = content_disposition_header(False, name.rsplit("/", 1)[-1])
+>>>>>>> 7cc3f548e500b0e1ad4356e84f481be16f2a890a
     return response

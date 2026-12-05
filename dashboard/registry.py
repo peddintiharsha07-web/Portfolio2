@@ -32,7 +32,11 @@ PROJECT_SETS = [
      "Numbered blocks on the project page. One item per line; optional description: Item | description"),
     ("Key features", "features", f.make_formset(m.Project, m.ProjectFeature, ("title", "description", "icon", "order")), ""),
     ("User-flow steps", "flow", f.make_formset(m.Project, m.ProjectFlowStep, ("title", "description", "step_type", "arrow_label", "image", "order")), ""),
+<<<<<<< HEAD
     ("Screenshot gallery", "gallery", f.make_formset(m.Project, m.ProjectImage, ("image", "caption", "order")), "Upload extra screenshots (max 4 MB each)."),
+=======
+    ("Screenshot gallery", "gallery", f.make_formset(m.Project, m.ProjectImage, ("image", "caption", "order")), "Upload extra screenshots (max 5 MB each)."),
+>>>>>>> 7cc3f548e500b0e1ad4356e84f481be16f2a890a
 ]
 
 RESOURCES = {r.key: r for r in [

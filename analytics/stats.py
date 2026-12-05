@@ -1,7 +1,11 @@
 """All dashboard numbers come from real PostgreSQL queries on PageView / ClickEvent / Visitor."""
 from datetime import date, datetime, time, timedelta
 
+<<<<<<< HEAD
 from django.db.models import Count, Q
+=======
+from django.db.models import Count
+>>>>>>> 7cc3f548e500b0e1ad4356e84f481be16f2a890a
 from django.db.models.functions import TruncDate, TruncMonth
 from django.utils import timezone
 
@@ -77,6 +81,7 @@ def visitors_series(rng):
 
 
 def overview():
+<<<<<<< HEAD
     """Headline numbers that do not depend on the range filter (2 queries instead of 9)."""
     now = timezone.now()
     today = _aware(timezone.localdate())
@@ -94,6 +99,27 @@ def overview():
     )
     data["clicks"] = ClickEvent.objects.count()
     return data
+=======
+    """Headline numbers that do not depend on the range filter."""
+    now = timezone.now()
+    today = _aware(timezone.localdate())
+    month_start = _aware(timezone.localdate().replace(day=1))
+    pv = PageView.objects
+
+    def uniq_since(dt):
+        return pv.filter(created_at__gte=dt).values("visitor").distinct().count()
+
+    return {
+        "total_visitors": pv.values("visit_id").distinct().count(),     # visits (browser sessions)
+        "unique_visitors": Visitor.objects.filter(page_views__isnull=False).distinct().count(),
+        "page_views": pv.count(),
+        "today": uniq_since(today),
+        "last7": uniq_since(now - timedelta(days=7)),
+        "last30": uniq_since(now - timedelta(days=30)),
+        "month": uniq_since(month_start),
+        "clicks": ClickEvent.objects.count(),
+    }
+>>>>>>> 7cc3f548e500b0e1ad4356e84f481be16f2a890a
 
 
 def monthly_visitors(months=12):
@@ -118,6 +144,7 @@ def _group(qs, field, limit=8, label_map=None):
     return [{"label": (label_map or {}).get(r[field], r[field]) or "Unknown", "count": r["c"]} for r in rows]
 
 
+<<<<<<< HEAD
 def breakdowns(rng, keys=None):
     """Grouped counts for the charts. Pass `keys` to run only the groups a page actually shows."""
     qs = _apply(PageView.objects.all(), rng)
@@ -132,6 +159,20 @@ def breakdowns(rng, keys=None):
         "source_sites": lambda: _group(visits.exclude(source=""), "source", 8),
     }
     return {k: fn() for k, fn in groups.items() if keys is None or k in keys}
+=======
+def breakdowns(rng):
+    qs = _apply(PageView.objects.all(), rng)
+    visits = qs.filter(is_entry=True)
+    src_names = {"direct": "Direct", "search": "Search engines", "social": "Social", "referral": "Referral"}
+    return {
+        "top_pages": _group(qs, "path", 10),
+        "devices": _group(visits, "device_type", 5),
+        "browsers": _group(visits, "browser", 6),
+        "os": _group(visits, "os", 6),
+        "sources": _group(visits, "source_type", 6, src_names),
+        "source_sites": [r for r in _group(visits.exclude(source=""), "source", 8)],
+    }
+>>>>>>> 7cc3f548e500b0e1ad4356e84f481be16f2a890a
 
 
 def range_summary(rng):
