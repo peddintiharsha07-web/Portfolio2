@@ -12,6 +12,8 @@ DATABASE_URL = os.getenv("DATABASE_URL")
 # Load .env from project root
 config = AutoConfig(search_path=BASE_DIR)
 
+
+
 # Environment
 ON_VERCEL = os.environ.get("VERCEL") == "1"
 
