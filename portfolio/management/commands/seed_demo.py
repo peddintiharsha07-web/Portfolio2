@@ -61,8 +61,4 @@ class Command(BaseCommand):
         if not SocialLink.objects.exists():
             for i, p in enumerate(["instagram", "tiktok", "github", "youtube"]):
                 SocialLink.objects.create(platform=p, url="https://example.com", order=i)
-<<<<<<< HEAD
         self.stdout.write(self.style.SUCCESS("Demo content created. Upload images in the dashboard at /admin/."))
-=======
-        self.stdout.write(self.style.SUCCESS("Demo content created. Upload images in /admin/."))
->>>>>>> 7cc3f548e500b0e1ad4356e84f481be16f2a890a

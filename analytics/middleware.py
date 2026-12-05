@@ -14,11 +14,7 @@ from django.utils import timezone
 from . import utils
 
 log = logging.getLogger(__name__)
-<<<<<<< HEAD
 SKIP_PREFIXES = ("/admin", "/dashboard", "/static/", "/db-media/", "/track/", "/set-color/", "/contact/", "/favicon", "/robots.txt")
-=======
-SKIP_PREFIXES = ("/dashboard", "/static/", "/db-media/", "/track/", "/set-color/", "/contact/", "/favicon", "/robots.txt")
->>>>>>> 7cc3f548e500b0e1ad4356e84f481be16f2a890a
 DEDUP_SECONDS = 30
 
 
@@ -66,11 +62,7 @@ class VisitorTrackingMiddleware:
         if new_visit:
             visit_raw = utils.new_token()
 
-<<<<<<< HEAD
         visitor, created = Visitor.objects.get_or_create(anon_id=utils.hash_value(vid_raw))
-=======
-        visitor, _ = Visitor.objects.get_or_create(anon_id=utils.hash_value(vid_raw))
->>>>>>> 7cc3f548e500b0e1ad4356e84f481be16f2a890a
         visit_id = utils.hash_value("visit:" + visit_raw)
         path = request.path[:300]
 
@@ -87,12 +79,8 @@ class VisitorTrackingMiddleware:
                 visitor=visitor, visit_id=visit_id, path=path, device_type=device, browser=browser,
                 os=os_name, source_type=source_type, source=source, is_entry=new_visit,
             )
-<<<<<<< HEAD
             if not created:
                 Visitor.objects.filter(pk=visitor.pk).update(last_seen=timezone.now())
-=======
-            Visitor.objects.filter(pk=visitor.pk).update(last_seen=timezone.now())
->>>>>>> 7cc3f548e500b0e1ad4356e84f481be16f2a890a
 
         secure = not settings.DEBUG
         if new_vid:

@@ -10,11 +10,7 @@ from portfolio.validators import MAX_IMAGE_BYTES
 
 IMG_EXT = {".jpg", ".jpeg", ".png", ".webp", ".gif"}
 DOC_EXT = {".pdf", ".doc", ".docx"}
-<<<<<<< HEAD
 MAX_DOC_BYTES = 4 * 1024 * 1024  # Vercel rejects request bodies over 4.5 MB
-=======
-MAX_DOC_BYTES = 10 * 1024 * 1024
->>>>>>> 7cc3f548e500b0e1ad4356e84f481be16f2a890a
 
 
 class StyledMixin:
@@ -47,20 +43,12 @@ class StyledMixin:
                 if ext not in IMG_EXT:
                     self.add_error(name, "Only JPG, PNG, WebP or GIF images are allowed.")
                 elif up.size > MAX_IMAGE_BYTES:
-<<<<<<< HEAD
                     self.add_error(name, "Image is larger than 4 MB. Please compress it.")
-=======
-                    self.add_error(name, "Image is larger than 5 MB. Please compress it.")
->>>>>>> 7cc3f548e500b0e1ad4356e84f481be16f2a890a
             elif isinstance(field, forms.FileField):
                 if ext not in DOC_EXT:
                     self.add_error(name, "Only PDF, DOC or DOCX files are allowed.")
                 elif up.size > MAX_DOC_BYTES:
-<<<<<<< HEAD
                     self.add_error(name, "File is larger than 4 MB.")
-=======
-                    self.add_error(name, "File is larger than 10 MB.")
->>>>>>> 7cc3f548e500b0e1ad4356e84f481be16f2a890a
         return data
 
 
@@ -92,11 +80,7 @@ class _FSBase(forms.BaseInlineFormSet):
                     if os.path.splitext(up.name)[1].lower() not in IMG_EXT:
                         form.add_error(name, "Only JPG, PNG, WebP or GIF images are allowed.")
                     elif up.size > MAX_IMAGE_BYTES:
-<<<<<<< HEAD
                         form.add_error(name, "Image is larger than 4 MB.")
-=======
-                        form.add_error(name, "Image is larger than 5 MB.")
->>>>>>> 7cc3f548e500b0e1ad4356e84f481be16f2a890a
 
 
 def make_formset(parent, child, fields):

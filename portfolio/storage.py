@@ -43,14 +43,10 @@ class PostgreSQLFileStorage(Storage):
 
     def _open(self, name, mode="rb"):
         from .models import StoredAsset
-<<<<<<< HEAD
         try:
             asset = StoredAsset.objects.only("data").get(name=name)
         except StoredAsset.DoesNotExist:
             raise FileNotFoundError(name)
-=======
-        asset = StoredAsset.objects.get(name=name)
->>>>>>> 7cc3f548e500b0e1ad4356e84f481be16f2a890a
         return ContentFile(bytes(asset.data), name=PurePosixPath(name).name)
 
     def delete(self, name):
@@ -63,14 +59,10 @@ class PostgreSQLFileStorage(Storage):
 
     def size(self, name):
         from .models import StoredAsset
-<<<<<<< HEAD
         try:
             return StoredAsset.objects.values_list("size", flat=True).get(name=name)
         except StoredAsset.DoesNotExist:
             raise FileNotFoundError(name)
-=======
-        return StoredAsset.objects.values_list("size", flat=True).get(name=name)
->>>>>>> 7cc3f548e500b0e1ad4356e84f481be16f2a890a
 
     def url(self, name):
         return reverse("database_file", kwargs={"name": name})

@@ -43,11 +43,7 @@ class AuthTests(TestCase):
         for name in ("home", "portfolio", "settings", "profile", "messages", "visitors", "clicks", "api_stats"):
             r = self.client.get(reverse(f"dashboard:{name}"))
             self.assertEqual(r.status_code, 302, name)
-<<<<<<< HEAD
             self.assertIn("/admin/login/", r["Location"])
-=======
-            self.assertIn("/dashboard/login/", r["Location"])
->>>>>>> 7cc3f548e500b0e1ad4356e84f481be16f2a890a
         for key in ("projects", "skills", "certificates", "services", "socials"):
             self.assertEqual(self.client.get(reverse("dashboard:list", args=[key])).status_code, 302)
             self.assertEqual(self.client.post(reverse("dashboard:create", args=[key])).status_code, 302)
@@ -77,7 +73,6 @@ class AuthTests(TestCase):
         r = self.client.post(reverse("dashboard:login"), {"username": "boss", "password": "S3cure-pass!"})
         self.assertContains(r, "Too many failed attempts")
 
-<<<<<<< HEAD
     def test_dashboard_lives_at_admin_url(self):
         self.assertEqual(reverse("dashboard:home"), "/admin/")
         r = self.client.get("/admin/")
@@ -85,10 +80,6 @@ class AuthTests(TestCase):
         self.assertIn("/admin/login/", r["Location"])
         old = self.client.get("/dashboard/messages/?status=unread")      # old links redirect to the new place
         self.assertRedirects(old, "/admin/messages/?status=unread", fetch_redirect_response=False)
-=======
-    def test_django_admin_is_gone(self):
-        self.assertEqual(self.client.get("/admin/").status_code, 404)
->>>>>>> 7cc3f548e500b0e1ad4356e84f481be16f2a890a
 
     def test_csrf_enforced_on_dashboard_posts(self):
         c = Client(enforce_csrf_checks=True)
@@ -268,11 +259,7 @@ class AnalyticsTests(TestCase):
         self.visit(c)
         self.visit(Client(), ua="Googlebot/2.1 (+http://www.google.com/bot.html)")
         self.visit(Client(), ua="")
-<<<<<<< HEAD
         Client().get("/admin/login/", HTTP_USER_AGENT=UA_DESKTOP)
-=======
-        Client().get("/dashboard/login/", HTTP_USER_AGENT=UA_DESKTOP)
->>>>>>> 7cc3f548e500b0e1ad4356e84f481be16f2a890a
         Client().get("/nope/", HTTP_USER_AGENT=UA_DESKTOP)
         self.assertEqual(PageView.objects.count(), 0)
 

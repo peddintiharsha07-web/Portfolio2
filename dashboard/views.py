@@ -37,11 +37,7 @@ def staff_required(view):
     """Only active staff users get in. Everyone else is sent to the dashboard login."""
     @wraps(view)
     @never_cache
-<<<<<<< HEAD
     def wrapper(request, *a, **kw):
-=======
-    def wrapper(request,*a,**kw):
->>>>>>> 7cc3f548e500b0e1ad4356e84f481be16f2a890a
         u = request.user
         if not (u.is_authenticated and u.is_active and u.is_staff):
             return redirect(f"{reverse('dashboard:login')}?next={quote(request.get_full_path())}")
@@ -57,11 +53,7 @@ def render_page(request, template, ctx, active):
         "unread_count": ContactMessage.objects.filter(is_read=False).count(),
         "email_configured": settings.EMAIL_CONFIGURED,
     })
-<<<<<<< HEAD
     return render(request, template, ctx)
-=======
-    return render(request, template,ctx)
->>>>>>> 7cc3f548e500b0e1ad4356e84f481be16f2a890a
 
 
 def paginate(request, qs, size=PAGE_SIZE):
@@ -127,7 +119,6 @@ def _live_numbers():
 def home(request):
     from portfolio.models import Certificate, Project, Skill
     rng = stats.parse_range(type("R", (), {"GET": {"range": "30"}})())
-<<<<<<< HEAD
     bd = stats.breakdowns(rng, ("sources", "top_pages"))
     data = {
         "series": stats.visitors_series(rng),
@@ -135,14 +126,6 @@ def home(request):
         "sources": bd["sources"],
     }
     top_pages = bd["top_pages"][:5]
-=======
-    data = {
-        "series": stats.visitors_series(rng),
-        "monthly": stats.monthly_visitors(),
-        "sources": stats.breakdowns(rng)["sources"],
-    }
-    top_pages = stats.breakdowns(rng)["top_pages"][:5]
->>>>>>> 7cc3f548e500b0e1ad4356e84f481be16f2a890a
     return render_page(request, "dashboard/home.html", {
         "s": _live_numbers(), "chart_data": data, "top_pages": top_pages, "activity": _activity(),
         "counts": {"projects": Project.objects.count(), "skills": Skill.objects.count(), "certificates": Certificate.objects.count()},
@@ -156,16 +139,6 @@ def api_stats(request):
     return JsonResponse({"stats": _live_numbers(), "series": stats.visitors_series(rng)})
 
 
-<<<<<<< HEAD
-=======
-
-
-
-
-
-
-
->>>>>>> 7cc3f548e500b0e1ad4356e84f481be16f2a890a
 # ------------------------------------------------------------------ generic CRUD
 def _res(key):
     r = RESOURCES.get(key)
@@ -394,18 +367,11 @@ def visitors(request):
         qs = qs.filter(Q(path__icontains=q) | Q(visitor__anon_id__startswith=q.lower().replace("v-", "")))
     if device in ("desktop", "mobile", "tablet"):
         qs = qs.filter(device_type=device)
-<<<<<<< HEAD
     bd = stats.breakdowns(rng)
     chart = {"series": stats.visitors_series(rng), "monthly": stats.monthly_visitors(), **bd}
     return render_page(request, "dashboard/visitors.html", {
         "rng": rng, "ranges": stats.RANGES, "o": stats.overview(), "sel": stats.range_summary(rng),
         "b": bd, "chart_data": chart, "page": paginate(request, qs, 15), "q": q, "device": device,
-=======
-    chart = {"series": stats.visitors_series(rng), "monthly": stats.monthly_visitors(), **stats.breakdowns(rng)}
-    return render_page(request, "dashboard/visitors.html", {
-        "rng": rng, "ranges": stats.RANGES, "o": stats.overview(), "sel": stats.range_summary(rng),
-        "b": stats.breakdowns(rng), "chart_data": chart, "page": paginate(request, qs, 15), "q": q, "device": device,
->>>>>>> 7cc3f548e500b0e1ad4356e84f481be16f2a890a
     }, "visitors")
 
 

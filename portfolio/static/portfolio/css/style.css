@@ -97,10 +97,6 @@ img{max-width:100%;display:block}a{color:inherit;text-decoration:none}ul{list-st
     width: 100%;
     min-width: 0;
     box-sizing: border-box;
-<<<<<<< HEAD
-=======
-    box-shadow: none;
->>>>>>> 7cc3f548e500b0e1ad4356e84f481be16f2a890a
 }
 
 /* Individual certificate card */

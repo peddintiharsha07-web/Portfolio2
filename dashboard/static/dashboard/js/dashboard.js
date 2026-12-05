@@ -1,6 +1,5 @@
 (function () {
   "use strict";
-<<<<<<< HEAD
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var ROOT = document.body.dataset.root || "/admin/";
@@ -8,11 +7,6 @@
   var CHART_SRC = "https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js";
 
   /* ================= global pieces (set up once; they survive page changes) ================= */
-=======
-  var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-
-  /* theme + mobile sidebar + toasts */
->>>>>>> 7cc3f548e500b0e1ad4356e84f481be16f2a890a
   var themeBtn = $("#themeBtn");
   if (themeBtn) themeBtn.addEventListener("click", function () {
     var d = document.documentElement, t = d.dataset.theme === "dark" ? "light" : "dark";
@@ -23,7 +17,6 @@
   function side(open) { if (!sb) return; sb.classList.toggle("open", open); sc.classList.toggle("on", open); }
   if (bg) bg.addEventListener("click", function () { side(!sb.classList.contains("open")); });
   if (sc) sc.addEventListener("click", function () { side(false); });
-<<<<<<< HEAD
 
   /* ================= instant navigation =================
      Sidebar / in-page links swap only the content area instead of reloading the whole page (no new CSS, fonts,
@@ -135,28 +128,6 @@
   function make(id, cfg) {
     var el = document.getElementById(id); if (!el || !window.Chart) return;
     cfg.options = Object.assign({ responsive: true, maintainAspectRatio: false, animation: { duration: 400 } }, cfg.options || {});
-=======
-  $$(".toast button").forEach(function (b) { b.addEventListener("click", function () { b.parentElement.remove(); }); });
-
-  /* inline formsets: add / remove rows */
-  $$(".fs").forEach(function (box) {
-    var prefix = box.dataset.prefix, total = $("#id_" + prefix + "-TOTAL_FORMS"), items = $(".fs-items", box), tpl = $(".fs-tpl", box);
-    $(".fs-add", box).addEventListener("click", function () {
-      var n = parseInt(total.value, 10), html = tpl.innerHTML.replace(/__prefix__/g, n);
-      var wrap = document.createElement("div"); wrap.innerHTML = html; items.appendChild(wrap.firstElementChild);
-      total.value = n + 1;
-      var first = items.lastElementChild.querySelector("input:not([type=hidden]),textarea,select"); if (first) first.focus();
-    });
-  });
-
-  /* charts (Chart.js is only loaded on pages that have canvases) */
-  var dataEl = $("#chart-data"), D = dataEl ? JSON.parse(dataEl.textContent) : null, charts = {};
-  var PAL = ["#6366f1", "#8b5cf6", "#06b6d4", "#10b981", "#f59e0b", "#ef4444", "#ec4899", "#64748b"];
-  function css(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
-  function make(id, cfg) {
-    var el = document.getElementById(id); if (!el || !window.Chart) return;
-    cfg.options = Object.assign({ responsive: true, maintainAspectRatio: false, animation: { duration: 500 } }, cfg.options || {});
->>>>>>> 7cc3f548e500b0e1ad4356e84f481be16f2a890a
     charts[id] = new Chart(el, cfg);
   }
   function axes() { var g = css("--line"), t = css("--muted"); return { x: { grid: { display: false }, ticks: { color: t, maxTicksLimit: 8 } }, y: { beginAtZero: true, grid: { color: g }, ticks: { color: t, precision: 0 } } }; }
@@ -177,7 +148,6 @@
     if (D.by_type) pie("chClickTypes", D.by_type);
     if (D.by_project) make("chClickProjects", { type: "bar", data: { labels: D.by_project.map(function (r) { return r.label; }), datasets: [{ label: "Clicks", data: D.by_project.map(function (r) { return r.count; }), backgroundColor: PAL[1], borderRadius: 6 }] }, options: { indexAxis: "y", scales: axes(), plugins: { legend: { display: false } } } });
   }
-<<<<<<< HEAD
   function destroyCharts() { Object.keys(charts).forEach(function (k) { try { charts[k].destroy(); } catch (e) {} }); charts = {}; }
   function rebuildCharts() { destroyCharts(); build(); }
 
@@ -253,16 +223,6 @@
     pollTimer = setInterval(function () {
       if (document.hidden) return;
       fetch(STATS_URL, { credentials: "same-origin", headers: { "Accept": "application/json" } })
-=======
-  function rebuildCharts() { Object.keys(charts).forEach(function (k) { charts[k].destroy(); }); charts = {}; build(); }
-  window.addEventListener("load", build);
-
-  /* near real-time numbers on the dashboard home (every 30 s, paused in background tabs) */
-  if ($("[data-stat]") && $("#chVisits") && D && D.series && !$(".range-bar")) {
-    setInterval(function () {
-      if (document.hidden) return;
-      fetch("/dashboard/api/stats/", { credentials: "same-origin", headers: { "Accept": "application/json" } })
->>>>>>> 7cc3f548e500b0e1ad4356e84f481be16f2a890a
         .then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
           if (!j) return;
           Object.keys(j.stats).forEach(function (k) { $$('[data-stat="' + k + '"]').forEach(function (el) { el.textContent = j.stats[k]; }); });
@@ -270,8 +230,6 @@
         }).catch(function () {});
     }, 30000);
   }
-<<<<<<< HEAD
-
   function teardownPage() {
     if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
     destroyCharts(); D = null; pageToken++;
@@ -288,6 +246,4 @@
   }
 
   initPage();
-=======
->>>>>>> 7cc3f548e500b0e1ad4356e84f481be16f2a890a
 })();
