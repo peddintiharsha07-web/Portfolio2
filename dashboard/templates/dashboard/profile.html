@@ -1,0 +1,10 @@
+{% extends "dashboard/base.html" %}{% block title %}Profile Settings{% endblock %}{% block heading %}Profile settings{% endblock %}
+{% block content %}
+<div class="grid-2">
+<form method="post" class="card stack">{% csrf_token %}<input type="hidden" name="action" value="profile"><h2 class="card-title">Your profile</h2>
+  <p class="muted small">Signed in as <b>{{ request.user.username }}</b></p>
+  {% for field in pform %}{% include "dashboard/_field.html" %}{% endfor %}<button class="btn primary" type="submit">Save profile</button></form>
+<form method="post" class="card stack">{% csrf_token %}<input type="hidden" name="action" value="password"><h2 class="card-title">Change password</h2>
+  {% for field in pwform %}{% include "dashboard/_field.html" %}{% endfor %}<button class="btn primary" type="submit">Update password</button></form>
+</div>
+{% endblock %}

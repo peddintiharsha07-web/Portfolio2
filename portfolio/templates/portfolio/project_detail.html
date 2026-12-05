@@ -1,0 +1,166 @@
+{% extends "portfolio/base.html" %}
+{% load static %}
+{% block title %}{{ p.title }} | {{ s.name }}{% endblock %}
+{% block content %}
+<!-- 1. Overview -->
+<section class="container pd-head" id="overview">
+  <a href="{% url 'home' %}#projects" class="back"><i class="bi bi-arrow-left"></i> Back to projects</a>
+  <div class="pd-badges">
+    <span class="badge"><i class="dot"></i>{{ p.get_category_display }}</span>
+    <span class="pc-badge st-{{ p.status }}">{{ p.get_status_display }}</span>
+    {% if p.is_featured %}<span class="pc-badge feat"><i class="bi bi-star-fill"></i> Featured</span>{% endif %}
+  </div>
+  <h1 class="big pd-title">{{ p.title }}</h1>
+  {% if p.description %}<p class="muted lead">{{ p.description }}</p>{% endif %}
+  <div class="meta">
+    {% if p.role_in_project %}<div><small>Role</small><b>{{ p.role_in_project }}</b></div>{% endif %}
+    {% if p.year %}<div><small>Year</small><b>{{ p.year }}</b></div>{% endif %}
+    <div><small>Status</small><b>{{ p.get_status_display }}</b></div>
+  </div>
+  {% if p.action_links or user.is_staff %}
+  <div class="btn-row pd-links">
+    {% for l in p.action_links %}<a data-project-id="{{ p.pk }}" data-link-type="{{ l.key }}" data-label="{{ l.label }}" href="{{ l.url }}" target="_blank" rel="noopener noreferrer" class="btn {% if l.key == 'live' %}btn-primary{% else %}btn-outline{% endif %}"><i class="bi {{ l.icon }}"></i> {{ l.label }}</a>{% endfor %}
+    {% if user.is_staff %}<a href="{% url 'dashboard:edit' 'projects' p.pk %}" class="btn btn-outline"><i class="bi bi-pencil"></i> Edit</a>{% endif %}
+  </div>
+  {% endif %}
+  {% if p.image %}<img class="cover" src="{{ p.image.url }}" alt="{{ p.title }}" decoding="async">{% endif %}
+</section>
+
+<!-- 2-3. Problem + solution -->
+{% if p.problem_statement or p.solution %}
+<section class="container two-col">
+  {% if p.problem_statement %}<div class="card pad"><h3><i class="bi bi-exclamation-octagon"></i> Problem statement</h3><p class="muted">{{ p.problem_statement|linebreaksbr }}</p></div>{% endif %}
+  {% if p.solution %}<div class="card pad"><h3><i class="bi bi-lightbulb"></i> Proposed solution</h3><p class="muted">{{ p.solution|linebreaksbr }}</p></div>{% endif %}
+</section>
+{% endif %}
+
+<!-- 4. Features -->
+{% if features %}
+<section class="container center">
+  <h2 class="title">Key <span class="accent">Features</span></h2>
+  <div class="services">
+    {% for f in features %}<div class="card service"><i class="bi {{ f.icon }}"></i><h3>{{ f.title }}</h3><p>{{ f.description }}</p></div>{% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<!-- 5. Technologies -->
+{% if p.tech_list %}
+<section class="container pd-block">
+  <h2 class="title center">Technologies <span class="accent">Used</span></h2>
+  <ul class="pd-tech">{% for t in p.tech_list %}<li>{{ t }}</li>{% endfor %}</ul>
+</section>
+{% endif %}
+
+<!-- 6-7. Role + process -->
+{% if p.role_in_project or p.responsibility_list or p.process_steps %}
+<section class="container two-col pd-block">
+  {% if p.role_in_project or p.responsibility_list %}
+  <div class="card pad"><h3><i class="bi bi-person-badge"></i> My role &amp; responsibilities</h3>
+    {% if p.role_in_project %}<p><b>{{ p.role_in_project }}</b></p>{% endif %}
+    {% if p.responsibility_list %}<ul class="pd-list">{% for r in p.responsibility_list %}<li><i class="bi bi-check2-circle"></i><span>{{ r }}</span></li>{% endfor %}</ul>{% endif %}
+  </div>{% endif %}
+  {% if p.process_steps %}
+  <div class="card pad"><h3><i class="bi bi-diagram-3"></i> Development process</h3>
+    <ol class="pd-steps">{% for st in p.process_steps %}<li><span>{{ st }}</span></li>{% endfor %}</ol>
+  </div>{% endif %}
+</section>
+{% endif %}
+
+{% if flow or p.flow_image %}
+<section class="container center">
+  <h2 class="title">User Flow <span class="accent">Diagram</span></h2>
+  <p class="muted">How a user moves through the product, step by step.</p>
+  {% if p.flow_image %}<figure class="card flow-img"><a href="{{ p.flow_image.url }}" target="_blank" rel="noopener"><img src="{{ p.flow_image.url }}" alt="User flow diagram for {{ p.title }}" loading="lazy"></a></figure>{% endif %}
+  {% if flow %}<div class="flow">
+    {% for st in flow %}
+      {% if not forloop.first %}<div class="flow-arrow"><span>{{ st.arrow_label }}</span><i class="bi bi-arrow-right"></i></div>{% endif %}
+      <div class="flow-node {{ st.step_type }}">
+        {% if st.step_type == "decision" %}<i class="bi bi-question-diamond-fill"></i>{% endif %}
+        {% if st.image %}<img class="flow-shot" src="{{ st.image.url }}" alt="{{ st.title }} screen" loading="lazy">{% endif %}<b>{{ st.title }}</b>{% if st.description %}<small>{{ st.description }}</small>{% endif %}
+      </div>
+    {% endfor %}
+  </div>{% endif %}
+</section>
+{% endif %}
+
+{% if categories %}
+<section class="container">
+  <h2 class="title center">Project <span class="accent">Details</span></h2>
+  <div class="docs">
+    {% for c in categories %}
+    <article class="card doc">
+      <header><span class="num">{{ c.number|default:forloop.counter }}</span><h3>{{ c.title }}</h3></header>
+      <ul>
+        {% for it in c.item_list %}<li><i class="bi bi-check2-circle"></i><div><b>{{ it.title }}</b>{% if it.desc %}<small>{{ it.desc }}</small>{% endif %}</div></li>{% endfor %}
+      </ul>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<!-- 8. Gallery -->
+{% if gallery %}
+<section class="container center">
+  <h2 class="title">UI <span class="accent">Screenshots</span></h2>
+  <div class="gallery" id="pfGallery">
+    {% for g in gallery %}<figure class="card"><a class="pf-shot" href="{{ g.image.url }}" data-caption="{{ g.caption }}" aria-label="Enlarge screenshot {{ forloop.counter }}"><img src="{{ g.image.url }}" alt="{{ g.caption|default:p.title }}" loading="lazy" decoding="async"></a>{% if g.caption %}<figcaption>{{ g.caption }}</figcaption>{% endif %}</figure>{% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<!-- 9. Challenges -->
+{% if p.challenges_solutions %}
+<section class="container"><div class="card pad"><h3><i class="bi bi-puzzle"></i> Challenges &amp; solutions</h3><p class="muted">{{ p.challenges_solutions|linebreaksbr }}</p></div></section>
+{% endif %}
+
+<!-- 10. Results -->
+{% if p.outcome %}
+<section class="container pd-block"><div class="card pad"><h3><i class="bi bi-trophy"></i> Results &amp; outcomes</h3><p class="muted">{{ p.outcome|linebreaksbr }}</p></div></section>
+{% endif %}
+
+<!-- Demo video + 11. Links -->
+{% if p.video_embed_url %}
+<section class="container pd-block center">
+  <h2 class="title">Project <span class="accent">Demo</span></h2>
+  <div class="pd-video"><iframe src="{{ p.video_embed_url }}" title="{{ p.title }} demo video" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+</section>
+{% endif %}
+
+{% if p.action_links %}
+<section class="container pd-block center">
+  <h2 class="title">Project <span class="accent">Links</span></h2>
+  <div class="btn-row pd-links pd-links-center">
+    {% for l in p.action_links %}<a data-project-id="{{ p.pk }}" data-link-type="{{ l.key }}" data-label="{{ l.label }}" href="{{ l.url }}" target="_blank" rel="noopener noreferrer" class="btn {% if l.key == 'live' %}btn-primary{% else %}btn-outline{% endif %}"><i class="bi {{ l.icon }}"></i> {{ l.label }}</a>{% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="container project-navigation" aria-label="Explore other projects">
+  <div class="center project-navigation-heading">
+    <span class="badge"><i class="dot"></i> Keep exploring</span>
+    <h2 class="title">More <span class="accent">Projects</span></h2>
+  </div>
+  <div class="project-navigation-grid">
+    {% if prev %}
+    <a class="card project-nav-card" href="{{ prev.get_absolute_url }}" aria-label="Previous project: {{ prev.title }}">
+      <span class="project-nav-label"><i class="bi bi-arrow-left"></i> Previous project</span>
+      {% if prev.image %}<img src="{{ prev.image.url }}" alt="{{ prev.title }}" loading="lazy">{% else %}<span class="img-ph"><i class="bi bi-window-stack"></i></span>{% endif %}
+      <span class="project-nav-title">{{ prev.title }}</span>
+      {% if prev.description %}<span class="project-nav-description">{{ prev.description }}</span>{% endif %}
+    </a>
+    {% endif %}
+    {% if next %}
+    <a class="card project-nav-card next" href="{{ next.get_absolute_url }}" aria-label="Next project: {{ next.title }}">
+      <span class="project-nav-label">Next project <i class="bi bi-arrow-right"></i></span>
+      {% if next.image %}<img src="{{ next.image.url }}" alt="{{ next.title }}" loading="lazy">{% else %}<span class="img-ph"><i class="bi bi-window-stack"></i></span>{% endif %}
+      <span class="project-nav-title">{{ next.title }}</span>
+      {% if next.description %}<span class="project-nav-description">{{ next.description }}</span>{% endif %}
+    </a>
+    {% endif %}
+  </div>
+  <div class="center all-projects-link"><a class="btn btn-outline" href="{% url 'home' %}#projects"><i class="bi bi-grid"></i> Back to all projects</a></div>
+</section>
+<script src="{% static 'portfolio/js/projects.js' %}" defer></script>
+{% endblock %}

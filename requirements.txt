@@ -1,0 +1,9 @@
+# Only what the project actually imports. (The old file pinned ~60 packages, including Windows-only
+# tools and boto3/cryptography/pydantic that nothing uses - they bloat the Vercel bundle and can break the install.)
+Django==6.1.3
+dj-database-url==3.1.2
+psycopg[binary]==3.3.6
+python-decouple==3.8
+whitenoise==6.12.0
+pillow==12.3.0
+tzdata==2026.4

@@ -1,0 +1,12 @@
+{% load dash_tags %}
+<div class="field {% if field.errors %}bad{% endif %} {% if field|is_check %}is-check{% endif %}">
+  {% if field|is_check %}
+    <label class="check-row">{{ field }}<span>{{ field.label }}</span></label>
+  {% else %}
+    <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<i class="req">*</i>{% endif %}</label>
+    {% if field|is_file %}{% with u=field|file_url %}{% if u and field.field.widget.attrs.accept|slice:":5" == "image" %}<img class="thumb" src="{{ u }}" alt="">{% endif %}{% endwith %}{% endif %}
+    {{ field }}
+  {% endif %}
+  {% if field.help_text %}<small class="help">{{ field.help_text }}</small>{% endif %}
+  {% for e in field.errors %}<small class="err">{{ e }}</small>{% endfor %}
+</div>

@@ -1,0 +1,16 @@
+{% extends "dashboard/base.html" %}
+{% block content %}
+<form method="post" enctype="multipart/form-data" class="stack" novalidate>{% csrf_token %}
+  {% if form.non_field_errors %}<div class="toast error"><span>{{ form.non_field_errors }}</span></div>{% endif %}
+  {% include "dashboard/_groups.html" %}
+  {% if typing %}<section class="card fs" data-prefix="{{ typing.prefix }}">
+    <div class="card-title-row"><h2 class="card-title">Typing texts</h2><button class="btn sm fs-add" type="button"><i class="bi bi-plus-lg"></i> Add</button></div>
+    <p class="muted small">Words typed one after another in the hero (e.g. Frontend Developer, UI/UX Designer).</p>
+    {{ typing.management_form }}
+    <div class="fs-items">{% for sf in typing.forms %}{% include "dashboard/_formrow.html" with sf=sf %}{% endfor %}</div>
+    <template class="fs-tpl">{% include "dashboard/_formrow.html" with sf=typing.empty_form %}</template>
+  </section>{% endif %}
+  {% if section == "settings" %}<section class="card"><h2 class="card-title">Social media links</h2><p class="muted">Manage the icons shown in your footer.</p><a class="btn" href="{% url 'dashboard:list' 'socials' %}"><i class="bi bi-share"></i> Manage social links</a></section>{% endif %}
+  <div class="sticky-actions"><a class="btn" href="{% url 'home' %}" target="_blank" rel="noopener">View website</a><button class="btn primary" type="submit"><i class="bi bi-check2"></i> Save changes</button></div>
+</form>
+{% endblock %}

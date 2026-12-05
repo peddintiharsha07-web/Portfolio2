@@ -1,0 +1,23 @@
+{% extends "dashboard/base.html" %}{% block title %}Project Click Analytics{% endblock %}{% block heading %}Project click analytics{% endblock %}
+{% block content %}
+{% include "dashboard/_range.html" %}
+<div class="stats">
+  <div class="stat"><i class="bi bi-cursor"></i><div><b>{{ c.total }}</b><span>Total clicks</span></div></div>
+  <div class="stat"><i class="bi bi-kanban"></i><div><b>{{ c.projects_clicked }}</b><span>Projects clicked</span></div></div>
+  <div class="stat"><i class="bi bi-trophy"></i><div><b class="sm-b">{% if c.by_project %}{{ c.by_project.0.label|truncatechars:18 }}{% else %}—{% endif %}</b><span>Most clicked project</span></div></div>
+  <div class="stat"><i class="bi bi-link-45deg"></i><div><b class="sm-b">{% if c.by_type %}{{ c.by_type.0.label }}{% else %}—{% endif %}</b><span>Most used link type</span></div></div>
+</div>
+<div class="grid-main"><section class="card"><h2 class="card-title">Clicks over time</h2><div class="chart"><canvas id="chClicksDaily"></canvas></div></section>
+  <section class="card"><h2 class="card-title">Clicks by link type</h2><div class="chart sm"><canvas id="chClickTypes"></canvas></div></section></div>
+<div class="grid-main"><section class="card"><h2 class="card-title">Most clicked projects</h2><div class="chart sm"><canvas id="chClickProjects"></canvas></div>
+  <ol class="rank num">{% for p in c.by_project %}<li><span class="clip">{{ p.label }}</span><b>{{ p.count }}</b></li>{% empty %}<li class="empty">No project clicks yet.</li>{% endfor %}</ol></section>
+  <section class="card"><h2 class="card-title">Most clicked links</h2><ul class="rank">{% for l in c.top_links %}<li><span class="clip" title="{{ l.url }}">{{ l.label|default:l.url }}<small class="muted"> · {{ l.url|truncatechars:38 }}</small></span><b>{{ l.c }}</b></li>{% empty %}<li class="empty">No link clicks yet.</li>{% endfor %}</ul></section></div>
+<section class="card flush"><div class="card-pad"><h2 class="card-title">Recent click activity</h2>
+  <form class="toolbar inline-tb" method="get"><input type="hidden" name="range" value="{{ rng.key }}">{% if rng.from %}<input type="hidden" name="from" value="{{ rng.from }}">{% endif %}{% if rng.to %}<input type="hidden" name="to" value="{{ rng.to }}">{% endif %}
+  <select class="input" name="type" onchange="this.form.submit()"><option value="">All link types</option>{% for k, l in type_labels.items %}<option value="{{ k }}" {% if ltype == k %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></form></div>
+<div class="table-wrap"><table class="table"><thead><tr><th>When</th><th>Project</th><th>Link</th><th>Destination</th></tr></thead><tbody>
+{% for e in page %}<tr><td class="nowrap">{{ e.created_at|date:"d M, H:i" }}</td><td>{{ e.project_title|default:"—" }}</td><td>{{ e.label|default:e.link_type }} <span class="badge">{{ e.link_type }}</span></td><td><span class="clip">{{ e.url|truncatechars:60 }}</span></td></tr>
+{% empty %}<tr><td colspan="4" class="empty">No clicks recorded yet.</td></tr>{% endfor %}</tbody></table></div></section>
+{% include "dashboard/_pager.html" %}
+{{ chart_data|json_script:"chart-data" }}
+{% endblock %}

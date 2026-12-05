@@ -1,0 +1,19 @@
+{% extends "dashboard/base.html" %}{% load dash_tags %}
+{% block title %}{{ r.title }}{% endblock %}{% block heading %}{{ r.title }}{% endblock %}
+{% block content %}
+<div class="page-head"><p class="muted">{{ total }} {{ r.title|lower }}</p><a class="btn primary" href="{% url 'dashboard:create' r.key %}"><i class="bi bi-plus-lg"></i> Add {{ r.singular|lower }}</a></div>
+<form class="card toolbar" method="get">
+  <label class="search"><i class="bi bi-search"></i><input class="input" type="search" name="q" value="{{ q }}" placeholder="Search {{ r.title|lower }}…"></label>
+  {% for fl in filters %}<select class="input" name="{{ fl.name }}" onchange="this.form.submit()"><option value="">All {{ fl.label|lower }}</option>{% for v, l in fl.choices %}<option value="{{ v }}" {% if fl.value == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>{% endfor %}
+  <button class="btn" type="submit">Search</button>{% if q or filters and request.GET.urlencode %}<a class="btn ghost" href="{% url 'dashboard:list' r.key %}">Reset</a>{% endif %}
+</form>
+<div class="card flush"><div class="table-wrap"><table class="table">
+  <thead><tr>{% if r.thumb %}<th></th>{% endif %}{% for h, _ in r.cols %}<th>{{ h }}</th>{% endfor %}<th class="right">Actions</th></tr></thead>
+  <tbody>{% for row in rows %}<tr>
+    {% if r.thumb %}<td class="w-thumb">{% if row.thumb %}<img class="mini" src="{{ row.thumb }}" alt="">{% else %}<span class="mini ph"><i class="bi bi-image"></i></span>{% endif %}</td>{% endif %}
+    {% for c in row.cells %}<td>{% if c.bool %}{% if c.v %}<span class="badge ok">Yes</span>{% else %}<span class="badge">No</span>{% endif %}{% else %}<span class="clip">{{ c.v|default_if_none:""|truncatechars:60 }}</span>{% endif %}</td>{% endfor %}
+    <td class="right nowrap"><a class="btn sm" href="{% url 'dashboard:edit' r.key row.obj.pk %}"><i class="bi bi-pencil"></i> Edit</a> <a class="btn sm danger" href="{% url 'dashboard:delete' r.key row.obj.pk %}"><i class="bi bi-trash"></i></a></td>
+  </tr>{% empty %}<tr><td colspan="9" class="empty">Nothing here yet. <a href="{% url 'dashboard:create' r.key %}">Add the first {{ r.singular|lower }}</a>.</td></tr>{% endfor %}</tbody>
+</table></div></div>
+{% include "dashboard/_pager.html" %}
+{% endblock %}

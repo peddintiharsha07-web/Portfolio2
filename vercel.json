@@ -1,0 +1,16 @@
+{
+  "regions": ["sin1"],
+  "rewrites": [{ "source": "/(.*)", "destination": "/api/index" }],
+  "headers": [
+    {
+      "source": "/static/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=600, s-maxage=86400" }]
+    }
+  ],
+  "functions": {
+    "api/index.py": {
+      "maxDuration": 30,
+      "includeFiles": "{config,portfolio,dashboard,analytics}/**"
+    }
+  }
+}

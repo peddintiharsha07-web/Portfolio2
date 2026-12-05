@@ -1,0 +1,11 @@
+{% extends "dashboard/base.html" %}
+{% block title %}{% if obj %}Edit{% else %}New{% endif %} {{ r.singular }}{% endblock %}
+{% block heading %}{% if obj %}Edit{% else %}New{% endif %} {{ r.singular|lower }}{% endblock %}
+{% block content %}
+<form method="post" enctype="multipart/form-data" class="stack" novalidate>{% csrf_token %}
+  {% if form.non_field_errors %}<div class="toast error"><span>{{ form.non_field_errors }}</span></div>{% endif %}
+  {% include "dashboard/_groups.html" %}
+  {% include "dashboard/_formsets.html" %}
+  <div class="sticky-actions"><a class="btn" href="{% url 'dashboard:list' r.key %}">Cancel</a><button class="btn primary" type="submit"><i class="bi bi-check2"></i> Save {{ r.singular|lower }}</button></div>
+</form>
+{% endblock %}

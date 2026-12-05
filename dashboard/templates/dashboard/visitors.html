@@ -1,0 +1,33 @@
+{% extends "dashboard/base.html" %}{% block title %}Visitor Analytics{% endblock %}{% block heading %}Visitor analytics{% endblock %}
+{% block content %}
+{% include "dashboard/_range.html" %}
+<div class="stats">
+  <div class="stat"><i class="bi bi-people"></i><div><b>{{ o.total_visitors }}</b><span>Total visitors (all time)</span></div></div>
+  <div class="stat"><i class="bi bi-person-check"></i><div><b>{{ o.unique_visitors }}</b><span>Unique visitors (all time)</span></div></div>
+  <div class="stat"><i class="bi bi-eye"></i><div><b>{{ o.page_views }}</b><span>Page views (all time)</span></div></div>
+  <div class="stat"><i class="bi bi-calendar-month"></i><div><b>{{ o.month }}</b><span>This month</span></div></div>
+  <div class="stat"><i class="bi bi-sun"></i><div><b>{{ o.today }}</b><span>Today</span></div></div>
+  <div class="stat"><i class="bi bi-calendar-week"></i><div><b>{{ o.last7 }}</b><span>Last 7 days</span></div></div>
+  <div class="stat"><i class="bi bi-calendar3"></i><div><b>{{ o.last30 }}</b><span>Last 30 days</span></div></div>
+  <div class="stat hl"><i class="bi bi-funnel"></i><div><b>{{ sel.unique }}</b><span>Selected range · {{ sel.page_views }} views · {{ sel.visits }} visits</span></div></div>
+</div>
+<div class="grid-main"><section class="card"><h2 class="card-title">Visitors &amp; page views</h2><div class="chart"><canvas id="chVisits"></canvas></div></section>
+  <section class="card"><h2 class="card-title">Traffic sources</h2><div class="chart sm"><canvas id="chSources"></canvas></div>
+  <ul class="rank mt">{% for s in b.source_sites %}<li><span class="clip">{{ s.label }}</span><b>{{ s.count }}</b></li>{% endfor %}</ul></section></div>
+<div class="grid-3">
+  <section class="card"><h2 class="card-title">Devices</h2><div class="chart xs"><canvas id="chDevices"></canvas></div></section>
+  <section class="card"><h2 class="card-title">Browsers</h2><div class="chart xs"><canvas id="chBrowsers"></canvas></div></section>
+  <section class="card"><h2 class="card-title">Operating systems</h2><div class="chart xs"><canvas id="chOS"></canvas></div></section>
+</div>
+<div class="grid-main"><section class="card"><h2 class="card-title">Monthly visitors</h2><div class="chart sm"><canvas id="chMonthly"></canvas></div></section>
+  <section class="card"><h2 class="card-title">Most visited pages</h2><ul class="rank">{% for p in b.top_pages %}<li><span class="clip">{{ p.label }}</span><b>{{ p.count }}</b></li>{% empty %}<li class="empty">No data in this range.</li>{% endfor %}</ul></section></div>
+<section class="card flush"><div class="card-pad"><h2 class="card-title">Recent visitors</h2>
+  <form class="toolbar inline-tb" method="get"><input type="hidden" name="range" value="{{ rng.key }}">{% if rng.from %}<input type="hidden" name="from" value="{{ rng.from }}">{% endif %}{% if rng.to %}<input type="hidden" name="to" value="{{ rng.to }}">{% endif %}
+  <label class="search"><i class="bi bi-search"></i><input class="input" type="search" name="q" value="{{ q }}" placeholder="Visitor ID or page…"></label>
+  <select class="input" name="device" onchange="this.form.submit()"><option value="">All devices</option><option value="desktop" {% if device == "desktop" %}selected{% endif %}>Desktop</option><option value="mobile" {% if device == "mobile" %}selected{% endif %}>Mobile</option><option value="tablet" {% if device == "tablet" %}selected{% endif %}>Tablet</option></select><button class="btn" type="submit">Filter</button></form></div>
+<div class="table-wrap"><table class="table"><thead><tr><th>Visitor</th><th>Date</th><th>Time</th><th>Page</th><th>Device</th><th>Browser</th><th>OS</th><th>Source</th></tr></thead><tbody>
+{% for v in page %}<tr><td><code>{{ v.visitor.label }}</code></td><td class="nowrap">{{ v.created_at|date:"d M Y" }}</td><td class="nowrap">{{ v.created_at|time:"H:i:s" }}</td><td><span class="clip">{{ v.path }}</span></td><td>{{ v.device_type|title }}</td><td>{{ v.browser }}</td><td>{{ v.os }}</td><td>{% if v.source_type == "internal" %}<span class="muted">Internal</span>{% elif v.source %}{{ v.source }} <span class="badge">{{ v.source_type }}</span>{% else %}{{ v.source_type|title }}{% endif %}</td></tr>
+{% empty %}<tr><td colspan="8" class="empty">No visits recorded in this range yet.</td></tr>{% endfor %}</tbody></table></div></section>
+{% include "dashboard/_pager.html" %}
+{{ chart_data|json_script:"chart-data" }}
+{% endblock %}
