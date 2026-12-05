@@ -1,0 +1,4 @@
+<form class="range-bar" method="get">
+  <div class="seg">{% for k, l in ranges %}<a href="?range={{ k }}" class="{% if rng.key == k %}on{% endif %}">{{ l }}</a>{% endfor %}</div>
+  <div class="range-custom"><input class="input" type="date" name="from" value="{{ rng.from }}" aria-label="From"><span>→</span><input class="input" type="date" name="to" value="{{ rng.to }}" aria-label="To"><button class="btn" type="submit">Apply</button></div>
+</form>

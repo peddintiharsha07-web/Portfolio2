@@ -1,0 +1,5 @@
+<div class="fs-item">
+  {% for h in sf.hidden_fields %}{{ h }}{% endfor %}
+  <div class="grid-fields">{% for field in sf.visible_fields %}{% if field.name != "DELETE" %}{% include "dashboard/_field.html" %}{% endif %}{% endfor %}</div>
+  {% if sf.DELETE %}<label class="check-row rm"><span class="check-wrap">{{ sf.DELETE }}</span><span><i class="bi bi-trash"></i> Remove this item</span></label>{% endif %}
+</div>

@@ -1,0 +1,9 @@
+{% for title, fs, hint in sets %}
+<section class="card fs" data-prefix="{{ fs.prefix }}">
+  <div class="card-title-row"><h2 class="card-title">{{ title }}</h2><button class="btn sm fs-add" type="button"><i class="bi bi-plus-lg"></i> Add</button></div>
+  {% if hint %}<p class="muted small">{{ hint }}</p>{% endif %}
+  {{ fs.management_form }}{% if fs.non_form_errors %}<div class="toast error"><span>{{ fs.non_form_errors }}</span></div>{% endif %}
+  <div class="fs-items">{% for sf in fs.forms %}{% include "dashboard/_formrow.html" with sf=sf %}{% endfor %}</div>
+  <template class="fs-tpl">{% include "dashboard/_formrow.html" with sf=fs.empty_form %}</template>
+</section>
+{% endfor %}

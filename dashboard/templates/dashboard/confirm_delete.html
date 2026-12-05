@@ -1,0 +1,7 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Delete {{ r.singular }}{% endblock %}{% block heading %}Delete {{ r.singular|lower }}{% endblock %}
+{% block content %}
+<div class="card narrow center-card"><div class="big-icon danger"><i class="bi bi-trash"></i></div>
+<h2>Delete “{{ obj }}”?</h2><p class="muted">This permanently removes it from the database and your website{% if r.key == "projects" %}, including its uploaded images and content blocks{% endif %}. This cannot be undone.</p>
+<form method="post" class="row-end">{% csrf_token %}<a class="btn" href="{% url 'dashboard:list' r.key %}">Cancel</a><button class="btn danger solid" type="submit">Yes, delete</button></form></div>
+{% endblock %}

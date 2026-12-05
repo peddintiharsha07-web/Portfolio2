@@ -1,0 +1,32 @@
+{% extends "dashboard/base.html" %}{% block title %}Dashboard{% endblock %}{% block heading %}Dashboard{% endblock %}
+{% block content %}
+<div class="stats">
+  <div class="stat"><i class="bi bi-people"></i><div><b data-stat="total_visitors">{{ s.total_visitors }}</b><span>Total visitors</span></div></div>
+  <div class="stat"><i class="bi bi-person-check"></i><div><b data-stat="unique_visitors">{{ s.unique_visitors }}</b><span>Unique visitors</span></div></div>
+  <div class="stat"><i class="bi bi-eye"></i><div><b data-stat="page_views">{{ s.page_views }}</b><span>Page views</span></div></div>
+  <div class="stat"><i class="bi bi-sun"></i><div><b data-stat="today">{{ s.today }}</b><span>Today</span></div></div>
+  <div class="stat"><i class="bi bi-calendar-week"></i><div><b data-stat="last7">{{ s.last7 }}</b><span>Last 7 days</span></div></div>
+  <div class="stat"><i class="bi bi-calendar-month"></i><div><b data-stat="last30">{{ s.last30 }}</b><span>Last 30 days</span></div></div>
+  <div class="stat"><i class="bi bi-cursor"></i><div><b data-stat="clicks">{{ s.clicks }}</b><span>Project clicks</span></div></div>
+  <a class="stat link" href="{% url 'dashboard:messages' %}?status=unread"><i class="bi bi-envelope-exclamation"></i><div><b data-stat="unread">{{ s.unread }}</b><span>Unread messages</span></div></a>
+</div>
+<div class="grid-main">
+  <section class="card"><div class="card-title-row"><h2 class="card-title">Visitors, last 30 days</h2><span class="muted small">Auto-refreshing</span></div><div class="chart"><canvas id="chVisits"></canvas></div></section>
+  <section class="card"><h2 class="card-title">Traffic sources</h2><div class="chart sm"><canvas id="chSources"></canvas></div></section>
+</div>
+<div class="grid-main">
+  <section class="card"><h2 class="card-title">Monthly visitors</h2><div class="chart sm"><canvas id="chMonthly"></canvas></div></section>
+  <section class="card"><h2 class="card-title">Most visited pages</h2>
+    <ul class="rank">{% for p in top_pages %}<li><span class="clip">{{ p.label }}</span><b>{{ p.count }}</b></li>{% empty %}<li class="empty">No page views yet.</li>{% endfor %}</ul></section>
+</div>
+<div class="grid-main">
+  <section class="card"><h2 class="card-title">Recent activity</h2>
+    <ul class="activity">{% for a in activity %}<li><i class="bi {{ a.icon }}"></i><div>{% if a.url %}<a href="{{ a.url }}">{{ a.text }}</a>{% else %}<span>{{ a.text }}</span>{% endif %}<small>{{ a.t|date:"d M, H:i" }}</small></div></li>{% empty %}<li class="empty">Activity will appear here as visitors arrive.</li>{% endfor %}</ul></section>
+  <section class="card"><div class="card-title-row"><h2 class="card-title">Latest messages</h2><a class="small" href="{% url 'dashboard:messages' %}">View all</a></div>
+    <ul class="activity">{% for m in recent_messages %}<li><i class="bi {% if m.is_read %}bi-envelope-open{% else %}bi-envelope-fill{% endif %}"></i><div><a href="{% url 'dashboard:message' m.pk %}">{{ m.name }}{% if not m.is_read %} <span class="badge ok">New</span>{% endif %}</a><small>{{ m.message|truncatechars:70 }}</small></div></li>{% empty %}<li class="empty">No messages yet.</li>{% endfor %}</ul>
+    <div class="quick"><a class="btn sm" href="{% url 'dashboard:create' 'projects' %}"><i class="bi bi-plus-lg"></i> New project</a><a class="btn sm" href="{% url 'dashboard:visitors' %}">Analytics</a><a class="btn sm" href="{% url 'dashboard:settings' %}">Settings</a></div></section>
+</div>
+<p class="muted small foot-note">{{ counts.projects }} projects · {{ counts.skills }} skills · {{ counts.certificates }} certificates published.</p>
+{{ chart_data|json_script:"chart-data" }}
+{% endblock %}
+{% block scripts %}<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>{% endblock %}
