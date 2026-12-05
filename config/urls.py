@@ -16,10 +16,12 @@ def legacy_dashboard(request, rest=""):
 
 
 urlpatterns = [
+
     path("admin/", include("dashboard.urls")),
     path("dashboard/", legacy_dashboard),
     path("dashboard/<path:rest>", legacy_dashboard),
+     path("", include("portfolio.urls")),
     path("", include("analytics.urls")),
-    path("", include("portfolio.urls")),
+   
     path("db-media/<path:name>", serve_database_file, name="database_file"),
 ]
